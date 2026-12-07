@@ -120,17 +120,6 @@ namespace GaTech.Chai.Mdi
         public static CodeableConcept DeathmannerUndetermined = new("http://snomed.info/sct", "65037004", "Death, manner undetermined (event)", null);
     }
 
-    public class MdiVsContributoryTobaccoUse
-    {
-        public const string officialUrl = "http://hl7.org/fhir/us/mdi/ValueSet/ValueSet-contributory-tobacco-use";
-
-        public static CodeableConcept Yes = new("http://snomed.info/sct", "373066001", "Yes", null);
-        public static CodeableConcept No = new("http://snomed.info/sct", "373067005	", "No", null);
-        public static CodeableConcept Probably = new("http://snomed.info/sct", "2931005", "Probably", null);
-        public static CodeableConcept Unknown = new("http://terminology.hl7.org/CodeSystem/v3-NullFlavor", "UNK", "Unknown", null);
-        public static CodeableConcept NotAsked = new("http://terminology.hl7.org/CodeSystem/v3-NullFlavor", "NI", "no information", null);
-    }
-
     public class MdiVsCertifierTypes
     {
         public const string officialUrl = "http://hl7.org/fhir/us/mdi/ValueSet/ValueSet-certifier-types";

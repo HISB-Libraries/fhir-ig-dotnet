@@ -124,10 +124,10 @@ injuryLocation.Address = new Address()
 };
 
 // Autopsy Performed
-Observation autopsyPerformedObs = ObservationAutopsyPerformedIndicatorVr.Create(patient);
+Observation autopsyPerformedObs = VrdrAutopsyPerformedIndicator.Create(patient);
 autopsyPerformedObs.Status = ObservationStatus.Final;
 autopsyPerformedObs.FhirSubject(patient);
-autopsyPerformedObs.ObservationAutopsyPerformedIndicatorVr().Value = VrclCodeSystemsValueSets.VrclValueSetYesNoUnknownVr.No;
+autopsyPerformedObs.VrdrAutopsyPerformedIndicator().Value = VrclCodeSystemsValueSets.VrclValueSetYesNoUnknownVr.No;
 
 // Add these resources to Injury and Death section.
 clarkTestComp.VdorComposition().AddSectionEntryByCode(VdorCompositionSections.InjuryAndDeath, 

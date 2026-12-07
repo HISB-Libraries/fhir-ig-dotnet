@@ -260,4 +260,15 @@ namespace GaTech.Chai.Vrdr
         public static CodeableConcept DeathCertificate = new(UriString.SCT, "307930005", "Death certificate");
         public static CodeableConcept DiagnosticProcedure = new(UriString.SCT, "103693007", "Death procedure");
     }
+
+    public class VrdrContributoryTobaccoUseVs
+    {
+        public const string officialUrl = "http://hl7.org/fhir/us/vrdr/ValueSet/vrdr-contributory-tobacco-use-vs";
+
+        public static CodeableConcept Yes = new("http://snomed.info/sct", "373066001", "Yes", null);
+        public static CodeableConcept No = new("http://snomed.info/sct", "373067005	", "No", null);
+        public static CodeableConcept Probably = new("http://snomed.info/sct", "2931005", "Probably", null);
+        public static CodeableConcept Unknown = new("http://terminology.hl7.org/CodeSystem/v3-NullFlavor", "UNK", "Unknown", null);
+        public static CodeableConcept NotAsked = new("http://terminology.hl7.org/CodeSystem/v3-NullFlavor", "NI", "no information", null);
+    }
 }

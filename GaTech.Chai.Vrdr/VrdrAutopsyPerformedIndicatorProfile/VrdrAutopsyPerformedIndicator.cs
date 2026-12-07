@@ -1,47 +1,48 @@
 ﻿using System;
 using Hl7.Fhir.Model;
 using GaTech.Chai.Share;
+using static GaTech.Chai.Vrcl.VrclCodeSystemsValueSets;
 
-namespace GaTech.Chai.Vrcl
+namespace GaTech.Chai.Vrdr
 {
     /// <summary>
-    /// ObservationAutopsyPerformedIndicatorVrProfile
-    /// http://hl7.org/fhir/us/vr-common-library/StructureDefinition/Observation-autopsy-performed-indicator-vr
+    /// VrdrAutopsyPerformedIndicatorProfile
+    /// http://hl7.org/fhir/us/vrdr/StructureDefinition/vrdr-autopsy-performed-indicator
     /// </summary>
-    public class ObservationAutopsyPerformedIndicatorVr
+    public class VrdrAutopsyPerformedIndicator
     {
         readonly Observation observation;
 
-        internal ObservationAutopsyPerformedIndicatorVr(Observation observation)
+        internal VrdrAutopsyPerformedIndicator(Observation observation)
         {
             this.observation = observation;
         }
 
         /// <summary>
-        /// Factory for ObservationAutopsyPerformedIndicatorVrProfile
-        /// http://hl7.org/fhir/us/vr-common-library/StructureDefinition/Observation-autopsy-performed-indicator-vr
+        /// Factory for VrdrAutopsyPerformedIndicatorProfile
+        /// http://hl7.org/fhir/us/vrdr/StructureDefinition/vrdr-autopsy-performed-indicator
         /// </summary>
         public static Observation Create()
         {
             var observation = new Observation();
 
-            observation.ObservationAutopsyPerformedIndicatorVr().AddProfile();
-            observation.ObservationAutopsyPerformedIndicatorVr().AddFixedValues();
+            observation.VrdrAutopsyPerformedIndicator().AddProfile();
+            observation.VrdrAutopsyPerformedIndicator().AddFixedValues();
 
             return observation;
         }
 
         /// <summary>
-        /// Factory for ObservationAutopsyPerformedIndicatorVrProfile with Subject
-        /// http://hl7.org/fhir/us/vr-common-library/StructureDefinition/Observation-autopsy-performed-indicator-vr
+        /// Factory for VrdrAutopsyPerformedIndicatorProfile with Subject
+        /// http://hl7.org/fhir/us/vrdr/StructureDefinition/vrdr-autopsy-performed-indicator
         /// </summary>
         public static Observation Create(Patient subject)
         {
             var observation = new Observation();
 
-            observation.ObservationAutopsyPerformedIndicatorVr().AddProfile();
-            observation.ObservationAutopsyPerformedIndicatorVr().AddFixedValues();
-            observation.ObservationAutopsyPerformedIndicatorVr().SubjectAsResource = subject;
+            observation.VrdrAutopsyPerformedIndicator().AddProfile();
+            observation.VrdrAutopsyPerformedIndicator().AddFixedValues();
+            observation.VrdrAutopsyPerformedIndicator().SubjectAsResource = subject;
 
             return observation;
         }
@@ -52,12 +53,12 @@ namespace GaTech.Chai.Vrcl
         }
 
         /// <summary>
-        /// The official URL for the ObservationAutopsyPerformedIndicatorVrProfile, used to assert conformance.
+        /// The official URL for the VrdrAutopsyPerformedIndicatorProfile, used to assert conformance.
         /// </summary>
-        public const string ProfileUrl = "http://hl7.org/fhir/us/vr-common-library/StructureDefinition/Observation-autopsy-performed-indicator-vr";
+        public const string ProfileUrl = "http://hl7.org/fhir/us/vrdr/StructureDefinition/vrdr-autopsy-performed-indicator";
 
         /// <summary>
-        /// Set profile for ObservationAutopsyPerformedIndicatorVrProfile
+        /// Set profile for VrdrAutopsyPerformedIndicatorProfile
         /// </summary>
         public void AddProfile()
         {
@@ -65,7 +66,7 @@ namespace GaTech.Chai.Vrcl
         }
 
         /// <summary>
-        /// Clear profile for ObservationAutopsyPerformedIndicatorVrProfile
+        /// Clear profile for VrdrAutopsyPerformedIndicatorProfile
         /// </summary>
         public void RemoveProfile()
         {
@@ -102,6 +103,18 @@ namespace GaTech.Chai.Vrcl
             }
             set
             {
+                if (value == null)
+                {
+                    throw new ArgumentNullException(nameof(value), "Value cannot be null");
+                }
+
+                if (!VrclValueSetYesNoUnknownVr.Yes.CodingExist(value) &&
+                    !VrclValueSetYesNoUnknownVr.No.CodingExist(value) &&
+                    !VrclValueSetYesNoUnknownVr.Unknown.CodingExist(value))
+                {
+                    throw new ArgumentException("Value must be one of the following: Yes, No, Unknown", nameof(value));
+                }
+
                 this.observation.Value = value;
             }
         }
@@ -119,6 +132,19 @@ namespace GaTech.Chai.Vrcl
             }
             set
             {
+                if (value == null)
+                {
+                    throw new ArgumentNullException(nameof(value), "Value cannot be null");
+                }
+
+                if (!VrclValueSetYesNoUnknownNotApplicableVr.Yes.CodingExist(value) &&
+                    !VrclValueSetYesNoUnknownNotApplicableVr.No.CodingExist(value) &&
+                    !VrclValueSetYesNoUnknownNotApplicableVr.Unknown.CodingExist(value) &&
+                    !VrclValueSetYesNoUnknownNotApplicableVr.NotApplicable.CodingExist(value))
+                {
+                    throw new ArgumentException("Value must be one of the following: Yes, No, Unknown, Not Applicable", nameof(value));
+                }
+                
                 Observation.ComponentComponent component = this.observation.Component.GetOrAddComponent("http://loinc.org", "69436-4", null);
                 component.Value = value;
             }

@@ -1,4 +1,4 @@
-﻿using GaTech.Chai.Mdi.BundleDocumentMdiAndEdrsProfile;
+﻿using GaTech.Chai.Mdi;
 using Hl7.Fhir.Model;
 using Hl7.Fhir.Serialization;
 

@@ -1,7 +1,6 @@
-﻿using GaTech.Chai.Share.Extensions;
-using GaTech.Chai.Mdi.BundleDocumentMdiAndEdrsProfile;
-using GaTech.Chai.Mdi.CompositionMdiAndEdrsProfile;
-using GaTech.Chai.UsCore.PatientProfile;
+﻿using GaTech.Chai.Share;
+using GaTech.Chai.Mdi;
+using GaTech.Chai.UsCore;
 using Hl7.Fhir.Model;
 using Hl7.Fhir.Serialization;
 

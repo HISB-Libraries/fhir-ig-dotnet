@@ -8,6 +8,7 @@ using Hl7.Fhir.Model;
 using Hl7.Fhir.Serialization;
 using GaTech.Chai.Vrdr;
 using GaTech.Chai.Vrcl;
+using static GaTech.Chai.Vrcl.VrclCodeSystemsValueSets;
 
 namespace MdiExample
 {
@@ -34,7 +35,7 @@ namespace MdiExample
 
             // Race
             patient.UsCorePatient().Race.Category = UsCorePatientRace.RaceCoding.Encode("2106-3", "White");
-            patient.UsCorePatient().Race.ExtendedRaceCodes = new Coding[] { UsCorePatientRace.RaceCoding.Encode("2029-7", "Asian Indian") };
+            patient.UsCorePatient().Race.ExtendedRaceCodes = [UsCorePatientRace.RaceCoding.Encode("2029-7", "Asian Indian")];
             patient.UsCorePatient().Race.RaceText = "Asian Indian";
 
             // Ethnicity
@@ -186,17 +187,17 @@ namespace MdiExample
             observationDecedentPregnancy.Value = VrdrDeathPregnancyStatusVs.NA;
 
             // Observation Tobacco Use Contributed To Death
-            Observation observationTobaccoUseContributedToDeath = ObservationTobaccoUseContributedToDeath.Create(patient);
+            Observation observationTobaccoUseContributedToDeath = VrdrTobaccoUseContributedToDeath.Create(patient);
             observationTobaccoUseContributedToDeath.Id = "38bcabfa-a994-11ed-afa1-0242ac120002";
-            observationTobaccoUseContributedToDeath.Value = MdiVsContributoryTobaccoUse.No;
+            observationTobaccoUseContributedToDeath.Value = VrdrContributoryTobaccoUseVs.No;
 
             // Observation - Autopsy Performed Indicator
-            Observation observationAutopsyPerformedIndicator = ObservationAutopsyPerformedIndicatorVr.Create(patient);
+            Observation observationAutopsyPerformedIndicator = VrdrAutopsyPerformedIndicator.Create(patient);
             observationAutopsyPerformedIndicator.Id = "410ff8b6-a994-11ed-afa1-0242ac120002";
             observationAutopsyPerformedIndicator.Status = ObservationStatus.Final;
-            observationAutopsyPerformedIndicator.ObservationAutopsyPerformedIndicatorVr().Value = MdiVsYesNoUnknown.Yes;
-            observationAutopsyPerformedIndicator.ObservationAutopsyPerformedIndicatorVr().AutopsyResultAvailable
-                = MdiVsYesNoUnknownNotApplicable.NA;
+            observationAutopsyPerformedIndicator.VrdrAutopsyPerformedIndicator().Value = VrclValueSetYesNoUnknownVr.Yes;
+            observationAutopsyPerformedIndicator.VrdrAutopsyPerformedIndicator().AutopsyResultAvailable
+                = VrclValueSetYesNoUnknownNotApplicableVr.NotApplicable;
 
             // US Core Location - Autopsy Location
             Location autopsyLocation = UsCoreLocation.Create("Autopsy Center of Georgia");
@@ -237,7 +238,7 @@ namespace MdiExample
             // Since we have no entry and no subsection, must include text.
             composition.CompositionMdiAndEdrs().MedicalHistory = (
                 null,
-                new Narrative { Div = "Medical History is not available", Status = Narrative.NarrativeStatus.Generated },
+                new Narrative { Div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">\n  <p>Medical History is not available.</p>\n  </div>", Status = Narrative.NarrativeStatus.Generated },
                 ListEmptyReason.Unavailable);
 
             // exam and autopsy information
@@ -255,6 +256,7 @@ namespace MdiExample
             string output = serializer.SerializeToString(mdiDocument);
             File.WriteAllText(outputPath + "MDItoEDRS_Alice_Freeman_Document.json", output);
             //Console.WriteLine(output);
+            Console.WriteLine("+--------- MDI to EDRS Document for Alice Freeman created ---------+");
 
             /////////////////////////// Reference MDI-EDRS document /////////////////////////
             mdiDocument.Id = "6951910e-a994-11ed-afa1-0242ac120002";

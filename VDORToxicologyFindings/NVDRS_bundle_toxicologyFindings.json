@@ -7,16 +7,16 @@
   },
   "identifier": {
     "system": "urn:gtri:heat-hisp:nvdrs-testing",
-    "value": "urn:uuid:1827088e-34fd-4bec-8bcd-235a48079263"
+    "value": "urn:uuid:63a29344-8422-4a7b-9258-7390f8b0f8ab"
   },
   "type": "document",
-  "timestamp": "2026-07-21T15:42:24.951302-07:00",
+  "timestamp": "2026-12-05T23:15:09.518906-05:00",
   "entry": [
     {
-      "fullUrl": "urn:uuid:c31409b8-b0f6-4508-9ed5-e63ac6a23dcc",
+      "fullUrl": "urn:uuid:7c7b1e23-739b-4004-9210-eebdb5420c0a",
       "resource": {
         "resourceType": "Composition",
-        "id": "c31409b8-b0f6-4508-9ed5-e63ac6a23dcc",
+        "id": "7c7b1e23-739b-4004-9210-eebdb5420c0a",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/us/vdor/StructureDefinition/vdor-composition"
@@ -60,7 +60,7 @@
         "subject": {
           "reference": "urn:uuid:3c8be50e-cb06-402b-b9c0-211495d176b9"
         },
-        "date": "2026-07-21T15:42:24.885755-07:00",
+        "date": "2026-12-05T23:15:09.495439-05:00",
         "author": [
           {
             "extension": [
@@ -86,10 +86,10 @@
             },
             "entry": [
               {
-                "reference": "urn:uuid:98a257f4-9874-4d53-a155-d479abb8a828"
+                "reference": "urn:uuid:81b552c8-3b9f-4a23-8943-facc4cd0d656"
               },
               {
-                "reference": "urn:uuid:14b280bc-3654-4104-8834-adc92bdcd86d"
+                "reference": "urn:uuid:7f612395-b72c-4750-8faa-a282a4fa48e0"
               }
             ]
           },
@@ -123,7 +123,7 @@
         "resourceType": "Patient",
         "id": "3c8be50e-cb06-402b-b9c0-211495d176b9",
         "meta": {
-          "lastUpdated": "2026-07-21T15:42:24.868931-07:00",
+          "lastUpdated": "2026-12-05T23:15:09.479201-05:00",
           "profile": [
             "http://hl7.org/fhir/us/vdor/StructureDefinition/vdor-decedent"
           ]
@@ -266,10 +266,10 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:98a257f4-9874-4d53-a155-d479abb8a828",
+      "fullUrl": "urn:uuid:81b552c8-3b9f-4a23-8943-facc4cd0d656",
       "resource": {
         "resourceType": "Observation",
-        "id": "98a257f4-9874-4d53-a155-d479abb8a828",
+        "id": "81b552c8-3b9f-4a23-8943-facc4cd0d656",
         "meta": {
           "profile": [
             "http://hl7.org/fhir/us/vrdr/StructureDefinition/vrdr-manner-of-death"
@@ -299,12 +299,12 @@
       }
     },
     {
-      "fullUrl": "urn:uuid:14b280bc-3654-4104-8834-adc92bdcd86d",
+      "fullUrl": "urn:uuid:7f612395-b72c-4750-8faa-a282a4fa48e0",
       "resource": {
         "resourceType": "Observation",
-        "id": "14b280bc-3654-4104-8834-adc92bdcd86d",
+        "id": "7f612395-b72c-4750-8faa-a282a4fa48e0",
         "meta": {
-          "lastUpdated": "2026-07-21T15:42:24.929034-07:00",
+          "lastUpdated": "2026-12-05T23:15:09.507323-05:00",
           "profile": [
             "http://hl7.org/fhir/us/mdi/StructureDefinition/Observation-mdi-cause-of-death-part1"
           ]
@@ -368,7 +368,7 @@
         "resourceType": "Observation",
         "id": "toxfinding1",
         "meta": {
-          "lastUpdated": "2026-07-21T15:42:24.930608-07:00",
+          "lastUpdated": "2026-12-05T23:15:09.508901-05:00",
           "profile": [
             "http://hl7.org/fhir/us/vdor/StructureDefinition/vdor-toxicology-findings"
           ]
@@ -489,7 +489,7 @@
         "resourceType": "Observation",
         "id": "toxfinding2",
         "meta": {
-          "lastUpdated": "2026-07-21T15:42:24.93308-07:00",
+          "lastUpdated": "2026-12-05T23:15:09.510938-05:00",
           "profile": [
             "http://hl7.org/fhir/us/vdor/StructureDefinition/vdor-toxicology-findings"
           ]

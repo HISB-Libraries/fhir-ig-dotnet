@@ -432,6 +432,15 @@ namespace GaTech.Chai.UsCore
             public static CodeableConcept Unknown = V3NullFlavor.Unknown;
             public static CodeableConcept AskedButDeclined = new("http://terminology.hl7.org/CodeSystem/data-absent-reason", "asked-declined", "Asked But Declined", null);
         }
+
+        public class UsCoreVsBirthSex
+        {
+            public static Coding Male = V3AdministrativeGender.M.Coding[0];
+            public static Coding Female = V3AdministrativeGender.F.Coding[0];
+            public static Coding Asku = V3NullFlavor.AskedButUnknown.Coding[0];
+            public static Coding Oth = V3NullFlavor.Other.Coding[0];
+            public static Coding Unknown = V3NullFlavor.Unknown.Coding[0];
+        }
     }
 }
 
